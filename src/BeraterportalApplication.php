@@ -16,7 +16,7 @@ use Framework\Database\MySqlDatabaseCredentials;
 
 readonly class BeraterportalApplication extends Application
 {
-    private SessionRepository $sessionRepository;
+    private SessionController $sessionController;
     private SessionService $sessionService;
     private UserRepository $userRepository;
     public Request $request;
@@ -24,14 +24,10 @@ readonly class BeraterportalApplication extends Application
     public function __construct(MySqlDatabaseCredentials $credentials)
     {
         $database = new MySqlDatabase($credentials);
-        $pdo = $database->getConnection();
-        $this->sessionRepository = new SessionRepository($pdo);
-        $this->userRepository = new UserRepository($pdo);
-        $this->request = Request::fromGlobals($this->sessionRepository);
-        parent::__construct($database);
         $sessionRepository = new SessionRepository($database);
         $this->userRepository = new UserRepository($database);
         $this->sessionService = new SessionService($sessionRepository, $this->userRepository);
+        $this->sessionController = new SessionController($this->sessionService);
         parent::__construct($sessionRepository);
     }
 
@@ -41,6 +37,9 @@ readonly class BeraterportalApplication extends Application
             $builder = new RouteBuilder();
             $builder->get('/', function ($request) {
                 return new Response("GET on endpoint /", 200);
+            });
+            $builder->get('/login', function ($request) {
+                return $this->sessionController->getLoginStatus($request);
             });
             return $builder;
         } catch (TooManyMethodsOnRouteException $e) {
