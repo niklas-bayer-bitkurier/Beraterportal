@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS beraterportal_user;
+
+CREATE TABLE beraterportal_user (
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    role CHAR(1) NOT NULL DEFAULT 'u',
+    hash VARCHAR(255) NOT NULL UNIQUE
+);
