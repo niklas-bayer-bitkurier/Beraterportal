@@ -401,12 +401,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/niklas-bayer-bitkurier/Framework.git",
-                "reference": "fc4a16c2ab329c6caf28977193b1b426fe4ba344"
+                "reference": "3955c0660afb38f6a8316d1311af29a13745343c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/niklas-bayer-bitkurier/Framework/zipball/fc4a16c2ab329c6caf28977193b1b426fe4ba344",
-                "reference": "fc4a16c2ab329c6caf28977193b1b426fe4ba344",
+                "url": "https://api.github.com/repos/niklas-bayer-bitkurier/Framework/zipball/3955c0660afb38f6a8316d1311af29a13745343c",
+                "reference": "3955c0660afb38f6a8316d1311af29a13745343c",
                 "shasum": ""
             },
             "require": {
@@ -429,7 +429,7 @@
             "support": {
                 "source": "https://github.com/niklas-bayer-bitkurier/Framework/tree/main"
             },
-            "time": "2026-12-17T14:43:24+00:00"
+            "time": "2026-12-18T14:28:40+00:00"
         },
         {
             "name": "vlucas/phpdotenv",

@@ -2,8 +2,10 @@
 
 namespace Beraterportal;
 
+use Beraterportal\Controllers\SessionController;
 use Beraterportal\Repositories\SessionRepository;
 use Beraterportal\Repositories\UserRepository;
+use Beraterportal\Services\SessionService;
 use Framework\Core\App\Application;
 use Framework\Core\Exceptions\TooManyMethodsOnRouteException;
 use Framework\Core\Request;
@@ -15,6 +17,7 @@ use Framework\Database\MySqlDatabaseCredentials;
 readonly class BeraterportalApplication extends Application
 {
     private SessionRepository $sessionRepository;
+    private SessionService $sessionService;
     private UserRepository $userRepository;
     public Request $request;
 
@@ -26,11 +29,10 @@ readonly class BeraterportalApplication extends Application
         $this->userRepository = new UserRepository($pdo);
         $this->request = Request::fromGlobals($this->sessionRepository);
         parent::__construct($database);
-    }
-
-    public function handleRequest(?Request $request = null): Response
-    {
-        return parent::handleRequest($request ?? $this->request);
+        $sessionRepository = new SessionRepository($database);
+        $this->userRepository = new UserRepository($database);
+        $this->sessionService = new SessionService($sessionRepository, $this->userRepository);
+        parent::__construct($sessionRepository);
     }
 
     public function registerRoutes(): RouteBuilder
